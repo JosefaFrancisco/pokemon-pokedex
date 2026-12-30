@@ -1,0 +1,353 @@
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7dc62;
+    color: #292929;
+    min-height: 100vh;
+    padding: 35px 20px;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.encabezado h1 {
+    font-size: 42px;
+    font-weight: 800;
+    color: #292929;
+    letter-spacing: 1px;
+}
+
+.encabezado p {
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 2px;
+}
+
+/* BUSCADOR */
+
+.buscador {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.buscador label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.controles input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #b9ad70;
+    border-radius: 7px;
+    background-color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.controles input:focus {
+    border: 2px solid #292929;
+}
+
+/* BOTONES */
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.controles button,
+.boton-detalles {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 17px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+#buscarBtn,
+.boton-detalles {
+    background-color: #292929;
+    color: white;
+}
+
+#aleatorioBtn {
+    background-color: white;
+    color: #292929;
+}
+
+.controles button:hover,
+.boton-detalles:hover {
+    transform: translateY(-2px);
+    opacity: 0.85;
+}
+
+/* MENSAJES */
+
+#mensaje {
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* CONTENEDOR DEL RESULTADO */
+
+.resultado {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+/* TARJETA DEL POKÉMON */
+
+.tarjeta {
+    width: 320px;
+    background-color: white;
+    padding: 22px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.10);
+}
+
+.imagen-pokemon {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    background-color: #fff3b0;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+    display: block;
+}
+
+.numero-pokemon {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 4px;
+}
+
+.nombre-pokemon {
+    font-size: 25px;
+    text-transform: capitalize;
+    margin-bottom: 10px;
+}
+
+/* TIPOS */
+
+.tipo {
+    display: inline-block;
+    background-color: #292929;
+    color: white;
+    border-radius: 20px;
+    padding: 5px 13px;
+    font-size: 12px;
+    text-transform: capitalize;
+    margin: 3px;
+}
+
+/* DATOS PRINCIPALES */
+
+.datos-principales {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 22px 0;
+}
+
+.dato {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.dato span {
+    font-size: 11px;
+    color: #777;
+}
+
+.dato strong {
+    font-size: 14px;
+}
+
+/* BOTÓN DE DETALLES */
+
+.boton-detalles {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* VENTANA MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.activo {
+    display: flex;
+}
+
+.contenido-modal {
+    background-color: white;
+    width: 100%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    border-radius: 15px;
+    padding: 30px;
+    position: relative;
+}
+
+.cerrar-modal {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    width: 32px;
+    height: 32px;
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 23px;
+    color: #292929;
+}
+
+.titulo-modal {
+    font-size: 22px;
+    margin-bottom: 22px;
+    text-transform: capitalize;
+}
+
+/* ESTADÍSTICAS */
+
+.subtitulo-modal {
+    font-size: 15px;
+    margin: 20px 0 12px;
+}
+
+.estadistica {
+    display: grid;
+    grid-template-columns: 115px 1fr 30px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+.barra-fondo {
+    width: 100%;
+    height: 9px;
+    background-color: #f0ebd5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.barra {
+    height: 100%;
+    background-color: #eabb17;
+    border-radius: 10px;
+}
+
+.estadistica strong {
+    text-align: right;
+}
+
+/* HABILIDADES Y MOVIMIENTOS */
+
+.lista-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.etiqueta-modal {
+    background-color: #292929;
+    color: white;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+/* IMÁGENES ADICIONALES */
+
+.imagenes-extra {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.imagenes-extra img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    background-color: #fff3b0;
+    border-radius: 50%;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 25px 15px;
+    }
+
+    .encabezado h1 {
+        font-size: 34px;
+    }
+
+    .controles {
+        flex-wrap: wrap;
+    }
+
+    .controles input {
+        flex-basis: 100%;
+    }
+
+    .controles button {
+        flex: 1;
+    }
+
+    .tarjeta {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .contenido-modal {
+        padding: 25px 18px;
+    }
+
+    .estadistica {
+        grid-template-columns: 95px 1fr 25px;
+        gap: 7px;
+    }
+
+}

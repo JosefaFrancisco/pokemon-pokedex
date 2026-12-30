@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Pokédex</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="encabezado">
+        <h1>Pokémon</h1>
+        <p>Pokédex</p>
+    </header>
+    <main>
+        <!-- BUSCADOR -->
+        <section class="buscador">
+            <label for="nombrePokemon">
+                Nombre del Pokémon
+            </label>
+            <div class="controles">
+                <input
+                    type="text"
+                    id="nombrePokemon"
+                    placeholder="Escribe un Pokémon..."
+                >
+                <button id="buscarBtn">
+                    Buscar
+                </button>
+                <button id="aleatorioBtn">
+                    Aleatorio (1-150)
+                </button>
+            </div>
+        </section>
+        <!-- MENSAJES -->
+        <p id="mensaje" aria-live="polite"></p>
+        <!-- RESULTADO DE LA BÚSQUEDA -->
+        <section id="resultado" class="resultado"></section>
+    </main>
+    <!-- VENTANA DE INFORMACIÓN -->
+    <div id="modalDetalles" class="modal">
+        <div class="contenido-modal">
+            <button
+                id="cerrarModal"
+                class="cerrar-modal"
+                aria-label="Cerrar ventana"
+            >
+                &times;
+            </button>
+            <div id="informacionModal"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+
+</body>
+</html>
